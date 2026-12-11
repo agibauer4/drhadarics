@@ -7,14 +7,9 @@ import { Heart, LinkedIn } from './Icons'
 export default function Footer() {
   return (
     <footer className="footer">
-      <div className="footer__top">
-        <Link to="/" className="footer__logo" aria-label="Kezdőlap">
-          <Logo />
-        </Link>
-        <a className="footer__social" href={contact.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
-          <LinkedIn />
-        </a>
-      </div>
+      <Link to="/" className="footer__logo" aria-label="Kezdőlap">
+        <Logo />
+      </Link>
 
       <div className="footer__links">
         <div>
@@ -27,7 +22,9 @@ export default function Footer() {
         </div>
         <div>
           <Link to="/adatkezelesi-tajekoztato">Adatvédelmi tájékoztató</Link>
-          <button type="button" onClick={openCookieSettings}>
+        </div>
+        <div>
+          <button type="button" className="footer__cookie" onClick={openCookieSettings}>
             Cookie Beállítások
           </button>
         </div>
@@ -35,12 +32,17 @@ export default function Footer() {
 
       <div className="footer__bottom">
         <p>Copyright 2025 © dr. Hadarics. All rights reserved</p>
-        <p className="footer__made">
-          Made with <Heart className="footer__heart" /> by Odx &amp;{' '}
-          <a href="https://agnesbauer.design" target="_blank" rel="noreferrer">
-            Yamit Design
+        <div className="footer__credit">
+          <p className="footer__made">
+            Made with <Heart className="footer__heart" /> by Odx &amp;{' '}
+            <a href="https://agnesbauer.design" target="_blank" rel="noreferrer">
+              Yamit Design
+            </a>
+          </p>
+          <a className="footer__social" href={contact.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
+            <LinkedIn />
           </a>
-        </p>
+        </div>
       </div>
 
       <p className="footer__legal">

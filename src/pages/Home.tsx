@@ -3,8 +3,11 @@ import { Envelope, LocationDot, Phone } from '../components/Icons'
 import { contact, expertise } from '../content/site'
 import sopron from '../assets/sopron.png'
 import portrait from '../assets/portrait.jpg'
+import { usePageMeta } from '../pageMeta'
 
 export default function Home() {
+  usePageMeta({ path: '/' })
+
   return (
     <>
       <section className="hero">

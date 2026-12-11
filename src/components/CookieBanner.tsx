@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { loadAnalytics } from '../analytics'
 import { COOKIE_SECTION_ID } from '../content/site'
 
 const KEY = 'cookie-consent'
@@ -20,6 +21,11 @@ function readConsent() {
 export default function CookieBanner() {
   const [visible, setVisible] = useState(() => !readConsent())
 
+  // Returning visitors who already accepted get analytics right away.
+  useEffect(() => {
+    if (readConsent()) loadAnalytics()
+  }, [])
+
   useEffect(() => {
     const show = () => setVisible(true)
     window.addEventListener(OPEN_EVENT, show)
@@ -34,6 +40,7 @@ export default function CookieBanner() {
     } catch {
       // storage unavailable: just hide for this visit
     }
+    loadAnalytics()
     setVisible(false)
   }
 

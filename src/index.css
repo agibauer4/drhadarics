@@ -83,7 +83,7 @@ ul {
 
 .buttons {
   display: flex;
-  gap: 40px;
+  gap: 24px;
   justify-content: center;
   flex-wrap: wrap;
 }
@@ -150,11 +150,11 @@ ul {
 }
 
 .btn--secondary.btn--dark:hover {
-  background: rgba(41, 59, 52, 0.08);
+  background: color-mix(in srgb, var(--green) 8%, transparent);
 }
 
 .btn--secondary.btn--light:hover {
-  background: rgba(229, 231, 225, 0.1);
+  background: color-mix(in srgb, var(--light) 10%, transparent);
 }
 
 /* ---------- Header ---------- */
@@ -244,7 +244,7 @@ ul {
   display: flex;
   align-items: center;
   min-height: 852px;
-  padding: 220px var(--gutter);
+  padding: 228px var(--gutter) 220px;
   overflow: hidden;
   background: var(--light);
 }
@@ -272,6 +272,7 @@ ul {
   font-weight: 800;
   line-height: 1.4;
   letter-spacing: -0.04em;
+  margin-bottom: 8px;
 }
 
 .hero__title {
@@ -282,7 +283,7 @@ ul {
 }
 
 .hero__lead {
-  margin: 56px 0 40px;
+  margin: 40px 0 80px;
   font-size: 24px;
   font-weight: 400;
   line-height: 1.4;
@@ -404,13 +405,15 @@ ul {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 20px;
 }
 
 .contact__list li {
   display: flex;
   align-items: center;
   gap: 24px;
+  font-size: 20px;
+  line-height: 1.4;
 }
 
 .contact__list a:hover {
@@ -418,8 +421,8 @@ ul {
 }
 
 .contact__icon {
-  width: 16px;
-  height: 16px;
+  width: 20px;
+  height: 20px;
   flex-shrink: 0;
 }
 
@@ -463,48 +466,64 @@ ul {
   text-decoration: underline;
 }
 
+/* ---------- 404 page ---------- */
+
+/* Reuses the hero; fills the screen below the header instead of the hero's fixed height. */
+.hero.not-found {
+  min-height: calc(100svh - var(--header-h));
+  padding-top: 120px;
+  padding-bottom: 120px;
+}
+
+.hero__name.not-found__code {
+  font-size: 160px;
+  line-height: 1;
+  margin-bottom: 24px;
+}
+
+.not-found .hero__lead {
+  margin: 40px 0 56px;
+}
+
 /* ---------- Footer ---------- */
 
 .footer {
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  padding: 40px var(--gutter);
+  /* Content is 1200px wide at most, centered, with at least the gutter on each side. */
+  padding: 40px max(var(--gutter), calc((100% - 1200px) / 2));
   background: var(--light);
   color: var(--green);
 }
 
-.footer > * {
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.footer__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.footer__logo {
+  width: fit-content;
 }
 
 .footer__logo svg {
   display: block;
-  width: 239px;
-  height: 34px;
+  width: 238px;
+  height: 33px;
 }
 
 .footer__social svg {
+  display: block;
   width: 21px;
   height: 24px;
 }
 
 .footer__links {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 140px 166px 166px 139px;
+  justify-content: space-between;
+  padding-right: 25px;
+  margin-top: 32px;
 }
 
 .footer__links > div {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 8px;
 }
 
@@ -512,13 +531,21 @@ ul {
 .footer__links button {
   font: inherit;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
+  line-height: 20px;
   color: inherit;
+  white-space: nowrap;
   background: none;
   border: 0;
   padding: 0;
   text-align: left;
   cursor: pointer;
+}
+
+.footer__links .footer__cookie {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 16px;
 }
 
 .footer__links a:hover,
@@ -528,14 +555,24 @@ ul {
 
 .footer__bottom {
   display: grid;
-  grid-template-columns: 2fr 1fr;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 42px;
+  align-items: center;
+  margin-top: 40px;
   font-size: 12px;
+  line-height: 16px;
+}
+
+.footer__credit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .footer__made {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
 }
 
 .footer__made a {
@@ -552,7 +589,9 @@ ul {
 }
 
 .footer__legal {
-  font-size: 10px;
+  margin-top: 8px;
+  font-size: 8px;
+  line-height: 8px;
 }
 
 .footer__legal a {
@@ -592,6 +631,27 @@ ul {
   color: #222;
   font: inherit;
   cursor: pointer;
+}
+
+/* ---------- Light theme ----------
+   The site's default look (green header, light cards) is the live site's
+   dark-mode version. With a light system setting the live site swaps its
+   green and light-gray colors, so the sections flip; the hero photo area and
+   the cookie banner keep their colors. Here the two color variables swap
+   the same way. */
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --green: #e5e7e1;
+    --light: #293b34;
+    --cream: #293b34;
+  }
+  .hero,
+  .cookie {
+    --green: #293b34;
+    --light: #e5e7e1;
+    --cream: #e5e7e1;
+  }
 }
 
 /* ---------- Responsive ---------- */
@@ -643,11 +703,28 @@ ul {
   .header__mobile a {
     padding: 12px 0;
     font-weight: 700;
-    border-top: 1px solid rgba(229, 231, 225, 0.15);
+    border-top: 1px solid color-mix(in srgb, var(--light) 15%, transparent);
   }
   .section {
     padding-top: 48px;
     padding-bottom: 48px;
+  }
+  .hero {
+    min-height: 0;
+    padding: 153px var(--gutter) 100px;
+  }
+  .hero__name {
+    font-size: 40px;
+  }
+  .hero__title {
+    font-size: 36px;
+  }
+  .hero__lead {
+    margin: 85px 0 80px;
+    font-size: 20px;
+  }
+  .hero__name.not-found__code {
+    font-size: 120px;
   }
   .h-section {
     font-size: 36px;
@@ -676,6 +753,20 @@ ul {
   .contact__info {
     flex-basis: auto;
   }
+  .contact__list li {
+    font-size: 18px;
+  }
+  /* In a column, flex: 1 would override the map's 400px height. */
+  .contact__map {
+    flex: none;
+  }
+  .footer {
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
+  .footer__links {
+    padding-right: 0;
+  }
 }
 
 @media (max-width: 809px) {
@@ -698,23 +789,31 @@ ul {
     gap: 24px;
   }
   .hero {
-    min-height: 0;
-    padding: 140px var(--gutter) 80px;
-  }
-  .hero__name {
-    font-size: 40px;
-    letter-spacing: -0.02em;
+    padding: 136px var(--gutter) 80px;
   }
   .hero__title {
     font-size: 32px;
   }
   .hero__lead {
-    margin: 80px 0 40px;
-    font-size: 20px;
+    margin: 87px 0 40px;
+    font-size: 18px;
+  }
+  .hero.not-found {
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+  .hero__name.not-found__code {
+    font-size: 96px;
+    margin-bottom: 16px;
+  }
+  .not-found .hero__lead {
+    margin: 32px 0 40px;
+  }
+  .not-found .hero__lead br {
+    display: none;
   }
   .buttons {
     flex-direction: column;
-    gap: 24px;
   }
   .btn {
     justify-content: center;
@@ -737,12 +836,20 @@ ul {
   .privacy__body h1 {
     font-size: 36px;
   }
+  .contact__inner {
+    gap: 80px;
+  }
   .footer__links {
     grid-template-columns: 1fr;
     gap: 8px;
   }
   .footer__bottom {
     grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .footer__credit {
+    flex-direction: column;
+    align-items: flex-start;
     gap: 8px;
   }
   .cookie {
