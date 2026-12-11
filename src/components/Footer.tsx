@@ -36,7 +36,10 @@ export default function Footer() {
       <div className="footer__bottom">
         <p>Copyright 2025 © dr. Hadarics. All rights reserved</p>
         <p className="footer__made">
-          Made with <Heart className="footer__heart" /> by Odx &amp; Yamit Design
+          Made with <Heart className="footer__heart" /> by Odx &amp;{' '}
+          <a href="https://agnesbauer.design" target="_blank" rel="noreferrer">
+            Yamit Design
+          </a>
         </p>
       </div>
 
