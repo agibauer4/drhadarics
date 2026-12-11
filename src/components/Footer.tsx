@@ -31,7 +31,8 @@ export default function Footer() {
       </div>
 
       <div className="footer__bottom">
-        <p>Copyright 2025 © dr. Hadarics. All rights reserved</p>
+        {/* The visitor's current year, so it rolls over on 1 January by itself. */}
+        <p>Copyright {new Date().getFullYear()} © dr. Hadarics. All rights reserved</p>
         <div className="footer__credit">
           <p className="footer__made">
             Made with <Heart className="footer__heart" /> by Odx &amp;{' '}
