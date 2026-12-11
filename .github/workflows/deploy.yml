@@ -1,5 +1,7 @@
-name: Deploy staging (GitHub Pages)
+name: Deploy drhadarics.com (GitHub Pages)
 
+# Every push to main publishes the live site. The custom domain
+# (drhadarics.com) is set in the repository's Settings → Pages.
 on:
   push:
     branches: [main]
@@ -25,12 +27,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-        env:
-          BASE_PATH: /drhadarics/
-      # Keep staging out of search results, and serve the app for deep links
-      # like /adatkezelesi-tajekoztato (GitHub Pages has no rewrite rules).
+      # GitHub Pages has no rewrite rules. Give each real page its own copy of
+      # the app so it is served with status 200 (and can be indexed); any other
+      # address gets 404.html, whose app then sends the visitor to /404.
       - run: |
-          sed -i 's|<head>|<head>\n    <meta name="robots" content="noindex, nofollow" />|' dist/index.html
+          mkdir -p dist/adatkezelesi-tajekoztato
+          cp dist/index.html dist/adatkezelesi-tajekoztato/index.html
           cp dist/index.html dist/404.html
       - uses: actions/upload-pages-artifact@v3
         with:
