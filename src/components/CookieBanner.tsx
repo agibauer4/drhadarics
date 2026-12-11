@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { COOKIE_SECTION_ID } from '../content/site'
 
 const KEY = 'cookie-consent'
 const OPEN_EVENT = 'open-cookie-settings'
@@ -39,8 +40,8 @@ export default function CookieBanner() {
   return (
     <div className="cookie" role="dialog" aria-label="Cookie tájékoztató">
       <p>
-        Ez a weboldal cookie-kat használ, amelyek segítik a weboldal működését. Read our{' '}
-        <Link to="/adatkezelesi-tajekoztato">Cookie Policy</Link>.
+        Ez a weboldal cookie-kat használ, amelyek segítik a weboldal működését. Bővebb információt az{' '}
+        <Link to={`/adatkezelesi-tajekoztato#${COOKIE_SECTION_ID}`}>adatkezelési tájékoztatóban</Link> talál.
       </p>
       <button type="button" onClick={accept}>
         Rendben
