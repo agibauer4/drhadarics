@@ -1,5 +1,6 @@
 import content from '../content/privacy.json'
 import { COOKIE_SECTION_ID } from '../content/site'
+import { usePageMeta } from '../pageMeta'
 
 type Block = { tag: string; html: string }
 
@@ -7,8 +8,10 @@ type Block = { tag: string; html: string }
 const isCookieSection = (b: Block) => b.tag === 'h4' && b.html.startsWith('7.')
 
 export default function Privacy() {
+  usePageMeta({ path: '/adatkezelesi-tajekoztato', description: 'Adatkezelési tájékoztató' })
+
   return (
-    <section className="section section--light privacy">
+    <section className="section section--dark privacy">
       <div className="container privacy__body">
         {(content as Block[]).map((b, i) => {
           const Tag = (b.tag === 'h1' ? 'h1' : b.tag === 'h4' ? 'h2' : 'p') as 'h1' | 'h2' | 'p'
