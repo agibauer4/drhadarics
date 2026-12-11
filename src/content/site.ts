@@ -12,6 +12,9 @@ export const contact = {
 // site is served from a subfolder (e.g. the GitHub Pages staging build).
 export const homeLink = (id: string) => `${import.meta.env.BASE_URL}#${id}`
 
+// The privacy notice's cookie section (7.), which the cookie banner links to.
+export const COOKIE_SECTION_ID = 'cookie'
+
 export const navLinks = [
   { label: 'Szakterületek', href: homeLink('expertise') },
   { label: 'Online konzultáció', href: homeLink('consultation') },
